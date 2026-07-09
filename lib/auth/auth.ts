@@ -1,12 +1,14 @@
 import { betterAuth } from "better-auth";
 import { mongodbAdapter } from "better-auth/adapters/mongodb";
-import { MongoClient } from "mongodb";
-import { initialize } from "next/dist/server/lib/render-server";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
+import connectDB from "../db";
+
+import { MongoClient } from "mongodb";
 
 const client = new MongoClient(process.env.MONGODB_URI!);
-const db = client.db()
+await client.connect();
+const db = client.db();
 
 export const auth = betterAuth({
     database: mongodbAdapter(db, {
